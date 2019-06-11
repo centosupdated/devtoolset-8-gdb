@@ -8,11 +8,10 @@ Subject: gdb-archer-pie-addons-keep-disabled.patch
 diff --git a/gdb/breakpoint.c b/gdb/breakpoint.c
 --- a/gdb/breakpoint.c
 +++ b/gdb/breakpoint.c
-@@ -15522,6 +15522,50 @@ initialize_breakpoint_ops (void)
- 
+@@ -15523,6 +15523,50 @@ initialize_breakpoint_ops (void)
  static struct cmd_list_element *enablebreaklist = NULL;
  
-+void
+ void
 +breakpoints_relocate (struct objfile *objfile, struct section_offsets *delta)
 +{
 +  struct bp_location *bl, **blp_tmp;
@@ -56,9 +55,10 @@ diff --git a/gdb/breakpoint.c b/gdb/breakpoint.c
 +	   bp_locations_compare);
 +}
 +
- void
++void
  _initialize_breakpoint (void)
  {
+   struct cmd_list_element *c;
 diff --git a/gdb/breakpoint.h b/gdb/breakpoint.h
 --- a/gdb/breakpoint.h
 +++ b/gdb/breakpoint.h

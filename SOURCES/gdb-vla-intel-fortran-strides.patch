@@ -988,14 +988,14 @@ diff --git a/gdb/gdbtypes.h b/gdb/gdbtypes.h
  
  #define TYPE_ARRAY_UPPER_BOUND_VALUE(arraytype) \
     (TYPE_HIGH_BOUND(TYPE_INDEX_TYPE((arraytype))))
-@@ -1892,6 +1907,7 @@ extern struct type *create_array_type_with_stride
-    struct dynamic_prop *, unsigned int);
+@@ -1893,6 +1908,7 @@ extern struct type *create_array_type_with_stride
  
  extern struct type *create_range_type (struct type *, struct type *,
-+				       const struct dynamic_prop *,
  				       const struct dynamic_prop *,
++				       const struct dynamic_prop *,
  				       const struct dynamic_prop *);
  
+ extern struct type *create_array_type (struct type *, struct type *,
 diff --git a/gdb/parse.c b/gdb/parse.c
 --- a/gdb/parse.c
 +++ b/gdb/parse.c
@@ -1783,11 +1783,10 @@ diff --git a/gdb/valarith.c b/gdb/valarith.c
 diff --git a/gdb/valops.c b/gdb/valops.c
 --- a/gdb/valops.c
 +++ b/gdb/valops.c
-@@ -3808,56 +3808,195 @@ value_of_this_silent (const struct language_defn *lang)
- 
+@@ -3809,55 +3809,194 @@ value_of_this_silent (const struct language_defn *lang)
  struct value *
  value_slice (struct value *array, int lowbound, int length)
-+{
+ {
 +  /* Pass unaltered arguments to VALUE_SLICE_1, plus a default stride
 +     value of '1', which returns every element between LOWBOUND and
 +     (LOWBOUND + LENGTH).  We also provide a default CALL_COUNT of '1'
@@ -1812,7 +1811,7 @@ diff --git a/gdb/valops.c b/gdb/valops.c
 +struct value *
 +value_slice_1 (struct value *array, int lowbound, int length,
 +	       int stride_length, int call_count)
- {
++{
    struct type *slice_range_type, *slice_type, *range_type;
 -  LONGEST lowerbound, upperbound;
 -  struct value *slice;

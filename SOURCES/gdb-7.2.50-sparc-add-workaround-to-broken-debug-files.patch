@@ -42,14 +42,14 @@ diff --git a/gdb/gdb_bfd.c b/gdb/gdb_bfd.c
  #ifdef HAVE_MMAP
        if (sect->map_addr != NULL)
  	{
-@@ -493,6 +496,7 @@ free_one_bfd_section (bfd *abfd, asection *sectp, void *ignore)
- 	  gdb_assert (res == 0);
+@@ -494,6 +497,7 @@ free_one_bfd_section (bfd *abfd, asection *sectp, void *ignore)
  	}
        else
-+#endif
  #endif
++#endif
  	xfree (sect->data);
      }
+ }
 @@ -659,6 +663,7 @@ gdb_bfd_map_section (asection *sectp, bfd_size_type *size)
    if (descriptor->data != NULL)
      goto done;
